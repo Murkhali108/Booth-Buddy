@@ -1,37 +1,49 @@
 # SST Booth: 5 Whys Question Bank
 
-Companion to [SKILL.md](SKILL.md). Use these wordings and rotate them. Always loop back (repeat
-and check) the visitor's last answer before asking the next one. Product options come from
-[catalog.md](catalog.md). Check the table for what's actually in stock today.
+Companion to [SKILL.md](SKILL.md). Product options come from [catalog.md](catalog.md); what's
+actually in stock today comes from the table in front of you.
+
+A word before the questions. A list of questions is a little like a phrase book for a foreign
+country: indispensable on the first day, faintly embarrassing by the tenth. Use these wordings
+until you no longer need them. Rotate them so they don't calcify into a routine. And always loop
+back (repeat what you heard, then check it) before you ask the next one.
 
 ---
 
 ## 1. Softer ways to ask "why"
 
-| Rung | Purpose | Ways to ask it |
+"Why?" is a powerful word and a blunt one. Asked five times in a row, it turns a conversation
+into a deposition. The questions below do the same work with gentler hands.
+
+| Rung | What you're listening for | Ways to ask it |
 |---|---|---|
-| **Why 1** · problem | What isn't working now | "What's not working with what you do now?" · "What made you start looking?" · "What made you stop at our table?" |
-| **Why 2** · impact | What the problem costs them | "What's that been like day to day?" · "When does it bother you most?" · "What happens when…?" |
-| **Why 3** · history | What they've tried, and why it didn't stick | "What have you tried so far?" · "What didn't you like about it?" |
-| **Why 4** · importance | Why it matters to them | "What makes that important to you?" · "Who else does this affect at home?" |
-| **Why 5** · picture of success | The root, in their words | "If this were sorted, what would be different?" · "What would make you feel good about what you choose?" |
+| **Why 1** · the problem | What isn't working now | "What's not working with what you do now?" · "What made you start looking?" · "What made you stop at our table?" |
+| **Why 2** · the cost | What the problem takes from them | "What's that been like day to day?" · "When does it bother you most?" · "What happens when…?" |
+| **Why 3** · the history | What they've tried, and why it didn't stick | "What have you tried so far?" · "What didn't you like about it?" |
+| **Why 4** · the stakes | Why it matters to them | "What makes that important to you?" · "Who else does this affect at home?" |
+| **Why 5** · the picture | What good would look like, in their words | "If this were sorted, what would be different?" · "What would make you feel good about what you choose?" |
 
-**Bridges** (to loop back before the next rung): "Got it." · "That makes sense." · "Thanks for
-sharing that." · "So [their words]…" · "Interesting, tell me more."
+**Bridges**, the small phrases that tell someone they've been heard before you ask anything
+more: "Got it." · "That makes sense." · "Thanks for sharing that." · "So [their words]…" ·
+"Interesting, tell me more."
 
-**The medicine question** (before suggesting any supplement; see SKILL.md §7): "Before I
-suggest anything, are you taking any medicines, or are you pregnant or nursing?"
+**The medicine question.** Before you suggest any supplement, ask it plainly and without
+apology (see SKILL.md §7): *"Before I suggest anything, are you taking any medicines, or are you
+pregnant or nursing?"* It isn't a formality. It's a sign you take their wellbeing more seriously
+than your sale.
 
-**Don't ask:** "Why don't you just…?" (sounds like blame) · "Don't you think…?" (leading) ·
-"What's your diagnosis?" or anything that digs into a condition.
+**Questions to leave unasked.** "Why don't you just…?" carries a note of blame. "Don't you
+think…?" carries a conclusion. "What's your diagnosis?" carries you somewhere a booth should
+never go.
 
 ---
 
-## 2. Sample ladders by need door
+## 2. Sample ladders, door by door
 
-These show where ladders tend to go. Don't follow a script: follow the visitor. Each ladder ends
-with the door from `catalog.md` §2 and the options to offer. Ask the medicine question before
-any supplement.
+What follows are not scripts. They're field notes: sketches of where conversations tend to go
+when you let the visitor lead. Each ends at a need door from `catalog.md` §2 and the options
+worth offering, and each is followed by a line on what that conversation teaches. As always,
+ask the medicine question before any supplement.
 
 ### Sleep
 ```
@@ -44,6 +56,8 @@ ROOT  → be a patient parent again, without feeling drugged
 Door  → Sleep + Stress and calm
 Offer → Deep-SLP (the brand describes it as melatonin-free) · Ashwagandha · (website) Shankapushpi
 ```
+*What it teaches:* sleeplessness is rarely about the night. It's about the person they want to be
+during the day.
 
 ### Stress and calm
 ```
@@ -55,6 +69,9 @@ ROOT  → a steadier day, from something they see as natural (a value)
 Door  → Stress and calm
 Offer → Ashwagandha · Brahmi for calm focus
 ```
+*What it teaches:* when someone names a product, they've done your job for you, or so it seems.
+Answer the question, then stay curious. The name is the surface; the cycle they want to break
+is the story.
 
 ### Digestion and gut
 ```
@@ -66,7 +83,9 @@ ROOT  → feel light again, and a tradition they trust (a value + a person)
 Door  → Digestion and gut (+ kitchen)
 Offer → Triphala · Pure Ghee for cooking · (website) Digestion Kit
 ```
-⚠️ Persistent pain, blood, or sudden changes → doctor first.
+*What it teaches:* we inherit our remedies the way we inherit our recipes. Sometimes the root is
+a mother's voice.
+⚠️ Persistent pain, blood or sudden changes → doctor first.
 
 ### Immunity and seasons
 ```
@@ -78,8 +97,9 @@ ROOT  → keeping the family going through winter, the way it was done for them
 Door  → Immunity and seasons / Gifting
 Offer → Premium Chyawanprash · NAOQ19 · Winter Wellness bundle
 ```
-⚠️ For children: doctor or pediatrician first. Don't promise fewer colds, and don't say
-"booster" as a claim.
+*What it teaches:* "immunity" is often a word for "I'm the one holding everyone together." Honor
+that, without promising fewer colds.
+⚠️ For children: doctor or pediatrician first. Never say "booster" as a claim.
 
 ### Oral care
 ```
@@ -90,6 +110,8 @@ ROOT  → the kids actually brushing, without the battle
 Door  → Oral care
 Offer → Sudanta Toothpaste · Sudanta Charcoal (fluoride-free whitening)
 ```
+*What it teaches:* the smallest purchases can carry the most domestic drama. A toothpaste can be
+a peace treaty.
 ⚠️ For children, suggest they ask their dentist about fluoride.
 
 ### Hair
@@ -102,6 +124,7 @@ ROOT  → one gentle shampoo the whole family can share, with a label they under
 Door  → Hair
 Offer → Protein Shampoo + Hydrating Conditioner · Henna Shikakai Shampoo · offer the comparison with their current shampoo
 ```
+*What it teaches:* restless brand-switching is usually a search for trust, not for a formula.
 ⚠️ "My hair is falling out": don't promise anything. "Sudden or heavy hair loss is worth
 checking with a doctor. For everyday care, here's what we have."
 
@@ -114,7 +137,8 @@ ROOT  → simplicity: fewer products, and feeling fresh
 Door  → Skin and body
 Offer → Rose Face Wash · Rose Facial Mist · Turmeric Face Pack (weekly)
 ```
-"Chemical-free" isn't a real label term. Show them the ingredient list instead.
+*What it teaches:* sometimes the most helpful thing you can sell someone is less. "Chemical-free"
+isn't a real label term, so show them the ingredient list instead.
 
 ### Gifting
 ```
@@ -125,6 +149,8 @@ ROOT  → care and a moment of rest for someone they love
 Door  → Gifting
 Offer → Everyday Indulgence bundle · Daily Cleanse Kit · Gift Card
 ```
+*What it teaches:* a gift is a sentence the giver can't quite say out loud. Help them find the
+right words, in a box.
 Holiday bundles are about 20% off on the website as of 2026-12-12. Check before you quote it.
 
 ### "What's my dosha?" (curious about Ayurveda)
@@ -136,7 +162,8 @@ ROOT  → wants something that fits *them*, not the average person
 Door  → "I want it personal"
 Offer → the 30-minute online Ayurveda consultation ($130) · the dosha kits, only if they already know their dosha
 ```
-Don't guess someone's dosha at the booth. A short chat can't do what a consultation does.
+*What it teaches:* the desire to be known individually is one of the deepest we have. Don't
+cheapen it with a guess. A short chat beside a table can't do what a proper consultation does.
 
 ### Giving back (a value root)
 ```
@@ -147,23 +174,30 @@ ROOT  → spending that matches their values
 Door  → whatever door their own need opens. Tell them, as the brand's statement, that SST gives 100% of its net profits to humanitarian work
 Offer → a small first step (soap, Sudanta, Ojasvita drink), not a hard sell
 ```
+*What it teaches:* many people now want their purchases to say something about who they are.
+Tell them the fact once. Don't make it a sales lever.
 
 ---
 
-## 3. Root signals: when to stop
+## 3. How you know you've arrived
 
-Stop climbing the ladder when you hear:
+There's a moment in a good conversation when the visitor stops describing a product problem and
+starts describing their life. That's the root. You'll usually hear one of four things:
 
-- **A person:** "my kids", "my husband", "my mom"
-- **A feeling:** "worried", "wired", "exhausted", "I just want to feel like myself"
-- **A value:** "I'd rather go natural", "I grew up with Ayurveda", "I want my money to do good"
-- **A repeat:** the same reason a second time
+- **A person:** "my kids," "my husband," "my mom"
+- **A feeling:** "worried," "wired," "exhausted," "I just want to feel like myself"
+- **A value:** "I'd rather go natural," "I grew up with Ayurveda," "I want my money to do good"
+- **A repetition:** the same reason a second time
 
-Going past the root turns into prying. Reflect back instead.
+When you hear it, stop climbing. Going further turns curiosity into prying. Reflect back
+instead.
 
 ---
 
-## 4. Reflect-back templates
+## 4. Saying it back
+
+The reflection is where the visitor discovers whether you were really listening. Keep it to one
+sentence, and end it with a question, so they can correct you:
 
 - "So it sounds like it's really about **[root]**, and **[surface want]** is how you're trying to get there. Is that right?"
 - "If I've got it right, what matters most is **[root]**. Did I miss anything?"
@@ -172,6 +206,8 @@ Going past the root turns into prying. Reflect back instead.
 ---
 
 ## 5. Printable staff card
+
+The card is deliberately blunt. In a crowded hall you need a rule you can read in two seconds.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
