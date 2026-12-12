@@ -1,4 +1,4 @@
-# KNOW your CUSTOMER: The SST USA Catalog, by Need
+# IKIC: The SST USA Catalog, by Need
 
 Companion to [SKILL.md](SKILL.md). Open it in the **fifth movement**, and not a moment earlier,
 after the visitor has said yes to your reflection. A catalog consulted too early becomes a
