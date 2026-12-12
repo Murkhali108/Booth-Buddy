@@ -31,6 +31,14 @@ Not written or endorsed by him.*
 
 > The skill informs choices. It does not give medical advice.
 
+## IKIC Helper Guide for a Grade 4 volunteer
+
+[`docs/IKIC-Helper-Guide-Grade-4.pdf`](docs/IKIC-Helper-Guide-Grade-4.pdf) is an 11-page,
+printable version of IKIC written for a 4th-grade booth volunteer. It teaches five steps (say
+hi, listen, ask "why" kindly, say it back, bring a grown-up), so the child listens and then hands
+every product, health and money question to their grown-up partner. It includes role-play cards,
+a star check, a ready check for the grown-up to sign, and a pocket card to cut out.
+
 ## Keeping faith with the facts
 
 The catalog was read from srisritattvausa.com on **2026-12-12**. Prices move and seasonal
