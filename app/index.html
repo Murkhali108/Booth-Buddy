@@ -39,10 +39,10 @@ header h1{font-size:clamp(32px,8vw,36px);line-height:1.05;font-weight:700;letter
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips button{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:15px;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;text-align:left}
 .chips button:disabled{opacity:.45;cursor:default}
-.intro.live{position:sticky;top:0;z-index:1;padding:12px 14px;box-shadow:0 6px 18px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.5))}
-.intro.live .say,.intro.live .fine{display:none}
-.intro.live .lab{margin:0 4px 8px}
-.intro.live .chips{margin-top:0}
+.next{margin-top:16px}
+.next .lab{font-size:13px;margin:0}
+.next .chips{margin-top:8px}
+.next .chips button{background:var(--accsoft)}
 .fine{color:var(--mute);font-size:13px;margin:14px 0 0}
 form{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:6px;padding:6px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:29px;box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 .5px var(--line)}
 form:focus-within{box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 2px var(--acc)}
@@ -73,7 +73,7 @@ textarea::placeholder{color:var(--mute)}
 </div>
 <template id="intro">
   <article class="card intro">
-    <p class="lab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><span class="step">Live coaching</span></p>
+    <p class="lab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Live coaching</p>
     <div class="say">Type or speak what the visitor just said. I'll give you the next line.</div>
     <div class="chips" role="group" aria-label="They might say">
       <button type="button">Just looking, thanks</button>
@@ -165,16 +165,20 @@ function paint(box, text, streaming) {
   });
 }
 
-// Refresh the card on top: the step in its label, and the visitor's likely next lines as chips.
-function live(text) {
-  const card = $("log").querySelector(".intro");
-  if (!card) return;
+// Show the visitor's likely next lines as chips in the newest reply card, and the step beside its time.
+// Only the newest card keeps chips; the first card never changes.
+function live(card, text) {
   const m = meta(text);
   const list = m.next ? m.next.split("|").map(x => x.trim().replace(/^["“]|["”]$/g, "")).filter(Boolean).slice(0, 4) : [];
-  if (!list.length && !m.step) return;
-  card.classList.add("live");
-  card.querySelector(".step").textContent = (m.step ? m.step.slice(0, 24) + " · " : "") + "They might say";
-  if (list.length) card.querySelector(".chips").replaceChildren(...list.map(t => { const b = el("button", null, t.slice(0, 60)); b.type = "button"; return b; }));
+  for (const old of $("log").querySelectorAll(".next")) old.remove();
+  if (m.step) card.querySelector(".foot").textContent += " · " + m.step.slice(0, 24);
+  if (!list.length) return;
+  const next = el("div", "next");
+  next.append(el("p", "lab", "They might say"));
+  const chips = el("div", "chips"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "They might say");
+  chips.append(...list.map(t => { const b = el("button", null, t.slice(0, 60)); b.type = "button"; return b; }));
+  next.append(chips);
+  card.insertBefore(next, card.querySelector(".foot"));
 }
 function lockChips(on) { for (const b of $("log").querySelectorAll(".chips button")) b.disabled = on; }
 
@@ -211,7 +215,7 @@ async function ask(text) {
     if (busy !== ac) return;
     paint(box, r.text || "…");
     turns.push({role: "assistant", content: r.text || ""});
-    live(r.text || "");
+    live(card, r.text || "");
   } catch (e) {
     if (busy !== ac) return;
     turns.pop();
