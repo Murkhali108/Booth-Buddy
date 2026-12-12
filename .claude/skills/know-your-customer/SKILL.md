@@ -1,9 +1,11 @@
 ---
-name: sst-booth-5-whys
-description: Run a short, warm "5 Whys" discovery conversation with a visitor at the Sri Sri Tattva USA (SST) booth, find the real reason behind what they say they want, reflect it back, and match it to the SST USA catalog - an Ayurvedic herbal supplement for a concern (stress, sleep, digestion, immunity, focus, nutrition), personal care (oral, hair, skin), a dosha kit or Ayurveda consultation, or a gift bundle - offering at most 2–3 options. Use when someone says they are at, staffing or practising for the SST booth, asks for help talking to a booth visitor, wants to role-play a booth conversation, or types /sst-booth-5-whys. Works in two modes - talking to the visitor directly (kiosk) or coaching a staff member live.
+name: know-your-customer
+description: Run a short, warm "5 Whys" discovery conversation with a visitor at the Sri Sri Tattva USA (SST) booth, find the real reason behind what they say they want, reflect it back, and match it to the SST USA catalog - an Ayurvedic herbal supplement for a concern (stress, sleep, digestion, immunity, focus, nutrition), personal care (oral, hair, skin), a dosha kit or Ayurveda consultation, or a gift bundle - offering at most 2–3 options. Use when someone says they are at, staffing or practising for the SST booth, asks for help talking to a booth visitor, wants to role-play a booth conversation, or types /know-your-customer, or asks for the "KNOW your CUSTOMER" skill. Works in two modes - talking to the visitor directly (kiosk) or coaching a staff member live.
 ---
 
-# The Second Question: A 5 Whys Guide for the SST Booth
+# KNOW your CUSTOMER
+
+*The Second Question: a 5 Whys guide for the SST booth*
 
 *Voice and ideas inspired by David Brooks, especially* How to Know a Person *(2023). Not written or endorsed by him.*
 

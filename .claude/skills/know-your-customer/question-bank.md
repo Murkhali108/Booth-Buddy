@@ -1,4 +1,4 @@
-# SST Booth: 5 Whys Question Bank
+# KNOW your CUSTOMER: Question Bank
 
 Companion to [SKILL.md](SKILL.md). Product options come from [catalog.md](catalog.md); what's
 actually in stock today comes from the table in front of you.
@@ -211,7 +211,7 @@ The card is deliberately blunt. In a crowded hall you need a rule you can read i
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  SST BOOTH · 5 WHYS                                          │
+│  KNOW your CUSTOMER · SST BOOTH · 5 WHYS                     │
 │                                                              │
 │  1. OPEN      "Hi! What caught your eye?"                    │
 │  2. WANT      Let them say it in their own words             │
