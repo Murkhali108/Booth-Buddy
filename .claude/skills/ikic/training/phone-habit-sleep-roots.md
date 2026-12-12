@@ -107,3 +107,66 @@ If you hear signs of something bigger, don't play therapist. Point them to a doc
 
 > "It sounds like this has been going on a while. It might be worth talking to your doctor about
 > the sleep, too."
+
+## 8. Going past the root: what comes next
+
+Once you've reached the root, **stop asking "why."** Another why question would turn into
+prying. Going past the root means moving to the next steps: **say it back, ask the medicine
+question, then match.** The example below continues "the stressed one" from §3.
+
+**1. Say it back, and wait for "yes"**
+> "So it sounds like reels have become your way of switching off after a stressful day, but
+> they're costing you the sleep you need to handle the stress. You'd like a way to unwind that
+> actually lets you rest. Is that right?"
+
+- **"Yes"** → go to step 2.
+- **"Not quite"** → *"What would you change?"* Listen, then say the corrected version back.
+
+**2. Ask one question about what has worked, not why**
+
+This one isn't digging deeper. It finds a match that fits *him*:
+> "Has anything ever helped you switch off, before the phone took over?"
+
+| He says | Where it points |
+|---|---|
+| "I used to go for a walk after work." / "I used to meditate." | **Rebuild what worked.** "What would it take to bring a bit of that back?" |
+| "Nothing, honestly." | **Something new.** A simple wind-down routine, or support from the table. |
+| "I've tried everything." | **Personal guidance.** The consultation, or his doctor if it's been going on a long time. |
+
+**3. Ask the medicine question before any product**
+> "Before I suggest anything, are you taking any medicines right now?"
+
+If he says yes, step aside on products: doctor or pharmacist, and offer a photo of the label
+(SKILL.md §7).
+
+**4. Match the root (switching off from stress), not the habit**
+
+Offer two or three options at most, tied to what he said:
+- **Be honest about the habit:** *"Nothing on our table will stop the scrolling. That part's a habit."*
+- **A small change to his routine:** *"Some people swap the phone for something calming at the
+  same time each night, like a few minutes of slow breathing, and charge the phone outside the
+  bedroom."*
+- **Support for winding down,** if he takes no medicines: *"If you'd like something to help you
+  wind down, Deep-SLP is the one people usually start with. The brand describes it as
+  melatonin-free and non-habit-forming, and it's meant to be part of a nightly routine."* Present
+  it as support for the routine, never as a fix for the phone.
+- **A plan built around him:** *"The brand also offers a 30-minute online Ayurveda consultation
+  that covers stress, sleep and daily routine."*
+
+**5. Close with one small next step**
+> "Want to take a photo of the label, or try one small change tonight, like charging your phone
+> in the kitchen?"
+
+If the poor sleep has lasted months, add gently: *"If it keeps going, it's worth mentioning the
+sleep to your doctor too."*
+
+**The full flow after the root**
+```
+ROOT        → switching off from stress; reels are his only tool
+SAY IT BACK → "...a way to unwind that lets you rest. Is that right?"  → "Yes"
+WHAT WORKED → "Has anything ever helped you switch off?"               → "I used to walk"
+MEDICINE?   → "Any medicines right now?"                               → "No"
+MATCH       → honest about the habit + walk / wind-down routine
+              + (optional) Deep-SLP as support + consultation
+CLOSE       → one small step tonight
+```
