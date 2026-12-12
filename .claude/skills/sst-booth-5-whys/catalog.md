@@ -50,7 +50,7 @@ facial mist ($7.49), or an Ojasvita drink ($12.99).
 ## 3. Check medicines first
 
 The products in the table below are named after an organ, hormones or reproduction. Don't lead
-with them at the booth. If the visitor asks for one, ask the step-aside question from SKILL.md §6
+with them at the booth. If the visitor asks for one, ask the step-aside question from SKILL.md §7
 **before** you talk about the product: *"Are you taking any medicines, or pregnant or nursing?"*
 
 | Product | Why ask first |
