@@ -40,6 +40,9 @@ Companion files:
 - [training/phone-habit-sleep-roots.md](training/phone-habit-sleep-roots.md): how to find the
   root when a visitor can't sleep, keeps checking their phone and can't break the habit. Use it
   whenever phones, scrolling or screens come up.
+- [training/henna-shikakai-playbook.md](training/henna-shikakai-playbook.md): the roots the
+  Henna Shikakai Shampoo honestly fits (early greying, flaking, a clean label, tradition), what to
+  say and avoid, and when to step aside. Use it whenever the Henna shampoo or grey hair comes up.
 
 ---
 

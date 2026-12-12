@@ -28,6 +28,7 @@ Start it in Claude Code with `/ikic`. It works in two modes:
 | [training/deep-slp-founder-story.md](.claude/skills/ikic/training/deep-slp-founder-story.md) | A practice story: a startup founder on sleeping pills asks about Deep-SLP. Includes honest answers to common Deep-SLP questions |
 | [training/chyawanprash-playbook.md](.claude/skills/ikic/training/chyawanprash-playbook.md) | How to find the visitors Chyawanprash honestly fits, what to say and avoid, and the website's own cautions |
 | [training/phone-habit-sleep-roots.md](.claude/skills/ikic/training/phone-habit-sleep-roots.md) | Finding the root when a visitor can't sleep, keeps checking their phone and can't break the habit |
+| [training/henna-shikakai-playbook.md](.claude/skills/ikic/training/henna-shikakai-playbook.md) | How to find the visitors the Henna Shikakai Shampoo honestly fits, what to say and avoid, and when to step aside |
 
 *The voice and ideas are inspired by David Brooks, especially* How to Know a Person *(2023).
 Not written or endorsed by him.*
