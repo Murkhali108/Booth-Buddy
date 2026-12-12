@@ -51,6 +51,8 @@ packing list. When they disagree, the booth wins.
 
 ## The booth app
 
-`app/index.html` is the IKIC skill as a one-screen guide for reps at a live booth. Open it on a phone or tablet. It needs no install and works offline.
+`app/index.html` is the IKIC skill as a live chat coach for reps at the booth. The rep types or speaks what the visitor just said, and the guide answers in real time with the next line to say. Nothing is scripted ahead of time.
 
-It shows one line to say at a time, with one to three buttons: say hi, listen, ask why (up to five times), say it back, pick one of the five need areas, and offer two or three products. Before any supplement it asks the medicine question. **Step aside** is always one tap away. It saves nothing about visitors. Prices are website prices as of Dec 12, 2026; the booth table wins.
+It follows the five movements: welcome, hear the want, ask kind whys, say it back, then two or three honest options with website prices. It asks the medicine question before any supplement and steps aside to a doctor or pharmacist when it should. It uses only the products and facts in the IKIC catalog.
+
+Open it in the Claude app or at claude.ai, since the replies come from Claude. **New visitor** clears the conversation. The page saves nothing. Reps shouldn't type names.
