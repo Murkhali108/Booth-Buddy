@@ -26,11 +26,17 @@ a sale. More often than you'd think, it ends in trust, and trust has a long shel
 
 > This conversation informs choices. It does not give medical advice.
 
-Three companion files:
+Companion files:
 - [catalog.md](catalog.md): what SST USA actually sells, sorted by need, with website prices,
   the products that need a medicine question first, and the words to use and avoid.
 - [question-bank.md](question-bank.md): question wordings, sample conversations and a printable
   staff card.
+- [training/deep-slp-founder-story.md](training/deep-slp-founder-story.md): a full practice
+  story (a startup founder who already takes sleeping pills), with honest answers to the
+  questions visitors ask about Deep-SLP. Use it for role-play and for Deep-SLP questions.
+- [training/chyawanprash-playbook.md](training/chyawanprash-playbook.md): the roots
+  Chyawanprash honestly fits, an example ladder, claims to avoid, and the website's own cautions
+  (no honey for babies under 12 months). Use it whenever Chyawanprash comes up.
 
 ---
 

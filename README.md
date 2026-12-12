@@ -25,6 +25,8 @@ Start it in Claude Code with `/ikic`. It works in two modes:
 | [SKILL.md](.claude/skills/ikic/SKILL.md) | The method: five movements (welcome, surface want, the ladder, reflection, match) and the rules of character, privacy and stepping aside |
 | [catalog.md](.claude/skills/ikic/catalog.md) | SST USA products arranged by human concern, website prices, the products that call for a medicine question first, and the language of honest claims |
 | [question-bank.md](.claude/skills/ikic/question-bank.md) | Question wordings, field notes on sample conversations, and a printable staff card |
+| [training/deep-slp-founder-story.md](.claude/skills/ikic/training/deep-slp-founder-story.md) | A practice story: a startup founder on sleeping pills asks about Deep-SLP. Includes honest answers to common Deep-SLP questions |
+| [training/chyawanprash-playbook.md](.claude/skills/ikic/training/chyawanprash-playbook.md) | How to find the visitors Chyawanprash honestly fits, what to say and avoid, and the website's own cautions |
 
 *The voice and ideas are inspired by David Brooks, especially* How to Know a Person *(2023).
 Not written or endorsed by him.*
