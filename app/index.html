@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IKIC booth guide</title>
+<meta name="claude:search" content="A minimal live guide for sales reps at a Sri Sri Tattva booth. It shows one line to say at a time, with one to three large buttons, walking through greeting, listening, kind why questions, saying it back, choosing a need area, a medicine check and two or three honest product options. Plain white screen, large type, one saffron accent; like a teleprompter or step-by-step coach.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--soft:light-dark(#f5f5f7,#1c1c1e);--line:light-dark(#e5e5ea,#2c2c2e);--acc:#e8901a;--accink:#1d1d1f;--warn:light-dark(#c62f3e,#ff6b78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{max-width:620px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:16px max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px}
+header button{background:none;border:0;color:var(--mute);font:inherit;font-size:16px;padding:10px 4px;min-height:44px;cursor:pointer}
+header button:disabled{visibility:hidden}
+#aside{color:var(--warn);font-weight:600}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.kicker{color:var(--mute);font-size:15px;margin:0 0 14px}
+h1{font-size:clamp(30px,7.4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0}
+.say{font-size:clamp(26px,6.4vw,38px);line-height:1.15;letter-spacing:-.015em;font-weight:600;margin:0}
+.say::before{content:"\201C"}.say::after{content:"\201D"}
+.note{color:var(--mute);margin:18px 0 0;font-size:16px}
+.note b{color:var(--ink);font-weight:600}
+.warn{color:var(--warn)}
+.acts{display:grid;gap:10px;padding-bottom:8px}
+.acts.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+button.b{font:inherit;font-size:18px;font-weight:600;border-radius:14px;border:0;min-height:56px;padding:14px 18px;cursor:pointer;background:var(--soft);color:var(--ink);text-align:center}
+button.b.p{background:var(--acc);color:var(--accink)}
+button.b:focus-visible,header button:focus-visible,.tile:focus-visible,.item:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:22px}
+.tile{font:inherit;text-align:left;border:0;border-radius:16px;background:var(--soft);color:var(--ink);padding:18px 16px;min-height:88px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.tile b{font-size:18px;font-weight:600;line-height:1.2}
+.tile span{color:var(--mute);font-size:14px;line-height:1.35}
+.tile.wide{grid-column:1/-1}
+.list{margin-top:22px;display:grid;gap:10px}
+.item{font:inherit;text-align:left;border:0;border-radius:16px;background:var(--soft);color:var(--ink);padding:16px 18px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.item b{font-size:18px;font-weight:600}
+.item em{font-style:normal;color:var(--mute);font-size:15px;white-space:nowrap}
+.item span{grid-column:1/-1;color:var(--mute);font-size:15px;line-height:1.4}
+.facts{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:16px}
+.facts li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.facts li span:first-child{color:var(--mute)}
+.stop{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stop span{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:15px}
+.fine{color:var(--mute);font-size:13px;text-align:center;margin:6px 0 0}
+@media (prefers-reduced-motion:no-preference){main>*{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button id="back" type="button" aria-label="Back">‹ Back</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button id="aside" type="button">Step aside</button>
+  </header>
+  <main id="main" aria-live="polite"><h1>IKIC</h1></main>
+  <div class="acts" id="acts"></div>
+  <p class="fine">Saves nothing about visitors. Prices are website prices, Dec 12, 2026. The booth table wins.</p>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ladder = [
+  "What made you start looking?",
+  "What's that been like?",
+  "What have you tried so far?",
+  "What makes that important to you?",
+  "If this were sorted, what would change?"
+];
+
+// Need areas. sup = supplement area: ask the medicine question first.
+const areas = {
+  hair:  {name:"Hair", hint:"Dry, flaky, greying, gentler", items:["henna","protein","cond"],
+          avoid:"Never: treats dandruff, colors hair, stops hair fall.",
+          aside:"Sudden hair loss, or a sore, red or bleeding scalp: doctor or dermatologist."},
+  skin:  {name:"Skin and body", hint:"Dull skin, a simpler routine", items:["rosewash","mist","turmeric","soap"],
+          avoid:"Never: chemical-free, clears acne. Suggest a patch test."},
+  oral:  {name:"Oral care", hint:"A toothpaste they trust", items:["sudanta","charcoal"],
+          avoid:"Both are fluoride-free. For children, suggest they ask their dentist."},
+  well:  {name:"Daily wellness", hint:"Sleep, stress, gut, immunity, focus", sub:true},
+  gift:  {name:"Gifting", hint:"For someone they love", items:["bundles","cleanse","card"],
+          avoid:"Bundle discount is the website's holiday offer. Check before quoting."},
+  sleep: {name:"Sleep", hint:"Waking at night, groggy mornings", sup:true, items:["deepslp","ashwa"]},
+  stress:{name:"Stress and calm", hint:"Can't switch off", sup:true, items:["ashwa","brahmi"]},
+  gut:   {name:"Digestion", hint:"Heavy, bloated, eating on the run", sup:true, items:["triphala","ghee"]},
+  immune:{name:"Immunity and seasons", hint:"Family keeps getting sick, tradition", sup:true, items:["chyawan","naoq","winter"]},
+  focus: {name:"Focus and memory", hint:"Foggy afternoons, exams", sup:true, items:["brahmi"]},
+  food:  {name:"Daily nutrition", hint:"Not eating well, one simple thing", sup:true, items:["active","ojas"]},
+  self:  {name:"A personal plan", hint:"Nothing generic works, what's my dosha", items:["consult","kits"]}
+};
+const wellOrder = ["sleep","stress","gut","immune","focus","food","self"];
+
+const P = {
+  henna:{n:"Henna Shikakai Shampoo", p:"$7.99", s:"It has henna and shikakai. The brand says henna helps reduce the appearance of greying, and it helps relieve the look of dryness and flaking.", use:"Wet hair, massage, rinse. 2 to 3 times a week.", fit:"Early grey, flaky scalp, tradition", no:"It's a shampoo, not a dye."},
+  protein:{n:"Protein Shampoo", p:"$8.49", s:"It's made with plant proteins from chickpea, green gram and fenugreek, per the brand. A gentle everyday shampoo.", use:"Like any shampoo.", fit:"Dry hair, one shampoo for the family", no:"Chickpea and green gram are legumes: allergies."},
+  cond:{n:"Hydrating Conditioner", p:"$7.49", s:"Coconut oil, aloe vera and bhringraj, per the brand. Made to restore moisture and reduce dryness.", use:"After shampoo.", fit:"Dryness, tangles"},
+  rosewash:{n:"Rose Face Wash", p:"$8.99", s:"A gentle wash with rose, aloe vera and neem, per the brand.", use:"Daily.", fit:"A simple routine"},
+  mist:{n:"Rose Facial Mist", p:"$7.49", s:"A light rose mist to refresh and hydrate.", use:"Any time.", fit:"Small first step, gifts"},
+  turmeric:{n:"Turmeric Face Pack", p:"$8.99", s:"The brand says it's designed to purify pores and fight dullness.", use:"Weekly.", fit:"Dull skin"},
+  soap:{n:"Sandalwood Soap", p:"$3.99", s:"A herbal soap with sandalwood. An easy first try.", use:"Daily.", fit:"Small first step"},
+  sudanta:{n:"Sudanta Toothpaste", p:"$4.99", s:"An Ayurvedic herbal toothpaste. Fluoride-free and SLS-free, per the brand.", use:"Like any toothpaste.", fit:"A label they trust", no:"Children: ask their dentist about fluoride."},
+  charcoal:{n:"Sudanta Charcoal", p:"$6.99", s:"Fluoride-free whitening toothpaste with activated charcoal. SLS-free and paraben-free, per the brand.", use:"Like any toothpaste.", fit:"Wants fluoride-free, whitening", no:"Children: ask their dentist about fluoride."},
+  bundles:{n:"Holiday gift bundles", p:"$50 to $67.97", s:"Four ready-made sets, about 20% off on the website: Everyday Indulgence, Comfort & Nourish, From the Heart, Winter Wellness.", use:"Pick by who it's for.", fit:"Someone who cares for everyone else"},
+  cleanse:{n:"Daily Cleanse Kit", p:"$22.49", s:"Shampoo, face care, Sudanta and soap in one set.", use:"Head-to-toe daily care.", fit:"A practical gift"},
+  card:{n:"Gift card", p:"From $25", s:"They choose for themselves.", use:"Online.", fit:"Not sure what they'd like"},
+  deepslp:{n:"Deep-SLP", p:"$24.99", s:"The brand describes it as melatonin-free and non-habit-forming. Calming herbs like ashwagandha, meant to help you wind down rather than knock you out.", use:"1 to 2 tablets, 30 to 60 minutes before bed. Made for nightly use.", fit:"Waking at night, groggy on melatonin", no:"Never promise it works, or no side effects."},
+  ashwa:{n:"Ashwagandha", p:"$19.99", s:"The brand says it helps the body adapt to stress and supports relaxation and restful sleep.", use:"As on the label.", fit:"Wired all day, then crash"},
+  brahmi:{n:"Brahmi", p:"$19.99", s:"Traditionally used in Ayurveda to support memory, focus and calm.", use:"As on the label.", fit:"Foggy, exams, calm focus"},
+  triphala:{n:"Triphala", p:"$19.99", s:"Three fruits, traditionally used to support healthy digestion.", use:"As on the label.", fit:"Heavy after meals, family tradition", no:"Pain, blood or sudden changes: doctor first."},
+  ghee:{n:"Pure Ghee", p:"$17.99", s:"For everyday cooking. No seed oils, per the brand.", use:"In the kitchen.", fit:"Cooking with care"},
+  chyawan:{n:"Premium Chyawanprash", p:"$26.99", s:"An herbal jam of 40+ ingredients with fresh amla and honey, traditionally used to support immunity. No refined sugar, per the brand.", use:"1 to 2 teaspoons a day, alone or in warm milk.", fit:"Grandma's winter tradition, no pills", no:"Never for babies under 12 months (honey). Children, pregnancy, diabetes: doctor first."},
+  naoq:{n:"NAOQ19", p:"$24.99", s:"A blend of 19 Ayurvedic herbs, designed to support the immune system, per the brand.", use:"As on the label.", fit:"Seasonal support", no:"Say the name, don't promise a boost."},
+  winter:{n:"Winter Wellness bundle", p:"$67.97", s:"Chyawanprash, Tulsi Drops, NAOQ19 and a golden spiced latte, about 20% off on the website.", use:"A winter routine, or a gift.", fit:"The whole family, the season"},
+  active:{n:"She's / He's Active", p:"$23.99", s:"Daily multivitamins, one for women and one for men.", use:"As on the label.", fit:"Wants one simple thing"},
+  ojas:{n:"Ojasvita drink", p:"$12.99", s:"An herbal health drink: chocolate, malt or golden spiced latte.", use:"In milk.", fit:"Small first step"},
+  consult:{n:"Ayurveda consultation", p:"$130", s:"30 minutes online with a Vaidya. It covers sleep, stress, digestion and daily routine.", use:"Book on the website.", fit:"Nothing generic has worked", no:"Alongside their doctor, never instead."},
+  kits:{n:"Dosha kits", p:"About $53", s:"Vata, Pitta and Kapha balance kits, three herbs each.", use:"Only if they already know their dosha.", fit:"Knows their dosha", no:"Never guess someone's dosha at the booth."}
+};
+
+let st = {v:"start", q:0}, hist = [];
+const go = (v, extra) => { hist.push(st); st = Object.assign({}, st, {v}, extra || {}); draw(); };
+const back = () => { if (hist.length) { st = hist.pop(); draw(); } };
+const reset = () => { hist = []; st = {v:"start", q:0}; draw(); };
+
+const stage = {start:0, justlooking:1, hi:1, listen:2, ladder:3, reflect:4, fix:4, areas:5, well:5, med:5, area:5, product:5, close:5, aside:0};
+const btn = (label, act, primary) => `<button class="b${primary ? " p" : ""}" type="button" data-act="${act}">${esc(label)}</button>`;
+
+const views = {
+  start: () => [`<p class="kicker">IKIC · Sri Sri Tattva booth</p><h1>Ready for the next visitor.</h1><p class="note">One line at a time. Find the why before the product.</p>`,
+    btn("Start", "hi", 1)],
+  hi: () => [`<p class="kicker">1 · Say hi</p><p class="say">Hi! Welcome. What caught your eye?</p><p class="note">No pitch. Let them stay or go.</p>`,
+    btn("They answered", "listen", 1) + btn("Just looking", "justlooking"), "two"],
+  justlooking: () => [`<p class="kicker">Let them go kindly</p><p class="say">Enjoy looking! I'm here if anything catches your eye.</p>`,
+    btn("Next visitor", "reset", 1)],
+  listen: () => [`<p class="kicker">2 · Listen</p><p class="say">Got it. Tell me more.</p><p class="note">Let them finish. Remember their exact words: that's their <b>want</b>. Don't reach for a product.</p>`,
+    btn("Ask why", "ladder", 1)],
+  ladder: () => [`<p class="kicker">3 · Ask why, the kind way · ${st.q + 1} of 5</p><p class="say">${esc(ladder[st.q])}</p><p class="note">First, repeat a few of their words. One question at a time.</p><div class="stop"><span>Stop at a person</span><span>a feeling</span><span>a value</span></div>`,
+    (st.q < 4 ? btn("Next question", "nextq") : "") + btn("I heard the root", "reflect", 1), st.q < 4 ? "two" : ""],
+  reflect: () => [`<p class="kicker">4 · Say it back</p><p class="say">So it sounds like it's really about ___. Is that right?</p><p class="note">One sentence: their want and their why. Then wait.</p>`,
+    btn("Not quite", "fix") + btn("Yes", "areas", 1), "two"],
+  fix: () => [`<p class="kicker">4 · Say it back</p><p class="say">What would you change?</p><p class="note">Don't defend your summary. Listen, then say it back again.</p>`,
+    btn("Say it back again", "reflect", 1)],
+  areas: () => [`<p class="kicker">5 · Match</p><h1>Which need?</h1><div class="tiles">${["hair","skin","oral","well","gift"].map((k, i) => `<button class="tile${i === 4 ? " wide" : ""}" type="button" data-area="${k}"><b>${esc(areas[k].name)}</b><span>${esc(areas[k].hint)}</span></button>`).join("")}</div>`, ""],
+  well: () => [`<p class="kicker">5 · Match · Daily wellness</p><h1>Which one?</h1><div class="list">${wellOrder.map(k => `<button class="item" type="button" data-area="${k}"><b>${esc(areas[k].name)}</b><em>›</em><span>${esc(areas[k].hint)}</span></button>`).join("")}</div>`, ""],
+  med: () => [`<p class="kicker">Before any supplement</p><p class="say">Before I suggest anything, are you taking any medicines, or pregnant or nursing?</p><p class="note">Also ask if it's for a child.</p>`,
+    btn("Yes or unsure", "aside") + btn("No", "showarea", 1), "two"],
+  area: () => { const a = areas[st.a]; return [`<p class="kicker">5 · Match · ${esc(a.name)}</p><h1>Offer two or three.</h1><p class="note">Tie each to their why, not to features.</p><div class="list">${a.items.map(k => `<button class="item" type="button" data-prod="${k}"><b>${esc(P[k].n)}</b><em>${esc(P[k].p)}</em><span>${esc(P[k].fit)}</span></button>`).join("")}</div>${a.avoid ? `<p class="note">${esc(a.avoid)}</p>` : ""}${a.aside ? `<p class="note warn">${esc(a.aside)}</p>` : ""}`,
+    btn("Close", "close", 1)]; },
+  product: () => { const x = P[st.p]; return [`<p class="kicker">${esc(x.n)} · ${esc(x.p)}</p><p class="say">${esc(x.s)}</p><ul class="facts"><li><span>Use</span><span>${esc(x.use)}</span></li><li><span>Fits</span><span>${esc(x.fit)}</span></li>${x.no ? `<li><span>Careful</span><span class="warn">${esc(x.no)}</span></li>` : ""}</ul><p class="note">Say "supports," never "cures." Read the label together.</p>`,
+    btn("Close", "close", 1)]; },
+  close: () => [`<p class="kicker">Close with one small step</p><p class="say">Thank you for telling me. Would you like to try it?</p><ul class="facts"><li><span>Offer</span><span>A tester, a sample, the QR code, or comparing it with what they use now</span></li><li><span>Later</span><span>Free shipping on $50+ on the website</span></li><li><span>Always</span><span>Thank them by name, if they gave it. An honest "not today" is a success.</span></li></ul>`,
+    btn("Next visitor", "reset", 1)],
+  aside: () => [`<p class="kicker warn">Step aside</p><p class="say">That's a good one to check with your doctor or pharmacist first. Want to snap a photo of the label?</p><p class="note">Don't suggest a supplement or guess about safety. Personal care, a gift, or the consultation alongside their doctor are still fine.</p>`,
+    btn("Other options", "areas") + btn("Close", "close", 1), "two"]
+};
+
+function draw() {
+  const [html, acts, cls] = views[st.v]();
+  $("main").innerHTML = html;
+  $("acts").innerHTML = acts || "";
+  $("acts").className = "acts" + (cls ? " " + cls : "");
+  $("back").disabled = !hist.length;
+  $("aside").style.visibility = st.v === "aside" ? "hidden" : "visible";
+  const n = stage[st.v] || 0;
+  $("dots").innerHTML = [1,2,3,4,5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("");
+  window.scrollTo(0, 0);
+  const f = document.querySelector("#acts .p, #main .tile, #main .item");
+  if (f && st.v !== "start") f.focus({preventScroll:true});
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act],[data-area],[data-prod]");
+  if (!t) return;
+  if (t.dataset.area) {
+    const k = t.dataset.area, a = areas[k];
+    if (a.sub) return go("well");
+    return a.sup ? go("med", {a:k}) : go("area", {a:k});
+  }
+  if (t.dataset.prod) return go("product", {p:t.dataset.prod});
+  const act = t.dataset.act;
+  if (act === "reset") return reset();
+  if (act === "nextq") return go("ladder", {q:Math.min(st.q + 1, 4)});
+  if (act === "ladder") return go("ladder", {q:0});
+  if (act === "showarea") return go("area");
+  go(act);
+});
+$("back").addEventListener("click", back);
+$("aside").addEventListener("click", () => go("aside"));
+document.addEventListener("keydown", e => { if (e.key === "Escape" || (e.key === "ArrowLeft" && !e.target.closest("input"))) back(); });
+
+draw();
+}
+</script>
+</body>
+</html>

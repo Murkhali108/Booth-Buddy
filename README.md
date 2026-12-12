@@ -48,3 +48,9 @@ a star check, a ready check for the grown-up to sign, and a pocket card to cut o
 The catalog was read from srisritattvausa.com on **2026-12-12**. Prices move and seasonal
 bundles come and go. Before each event, check `catalog.md` against the website and the booth
 packing list. When they disagree, the booth wins.
+
+## The booth app
+
+`app/index.html` is the IKIC skill as a one-screen guide for reps at a live booth. Open it on a phone or tablet. It needs no install and works offline.
+
+It shows one line to say at a time, with one to three buttons: say hi, listen, ask why (up to five times), say it back, pick one of the five need areas, and offer two or three products. Before any supplement it asks the medicine question. **Step aside** is always one tap away. It saves nothing about visitors. Prices are website prices as of Dec 12, 2026; the booth table wins.
