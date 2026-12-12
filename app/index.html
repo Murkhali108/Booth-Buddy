@@ -3,68 +3,86 @@
 <head>
 <meta charset="utf-8">
 <title>IKIC booth guide</title>
-<meta name="claude:search" content="A live chat coach for sales reps at a Sri Sri Tattva booth. The rep types or speaks what the visitor just said, and the guide answers with the next line to say: kind why questions, saying it back, a medicine check before supplements, and two or three honest product options with website prices. Minimal chat screen, large type, one saffron accent; like a prompter in the rep's ear.">
+<meta name="claude:search" content="A live chat coach for sales reps at a Sri Sri Tattva booth. The rep types or speaks what the visitor just said, and the guide answers with the next line to say: kind why questions, saying it back, a medicine check before supplements, and two or three honest product options with website prices. Styled like a journaling app: a large title on a soft grey ground, each exchange a rounded entry card with a timestamp, a frosted floating composer and one violet accent; like a prompter in the rep's ear.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--soft:light-dark(#f2f2f5,#1c1c1e);--line:light-dark(#e5e5ea,#2c2c2e);--acc:#e8901a;--accink:#1d1d1f;--warn:light-dark(#c62f3e,#ff6b78)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--mute:light-dark(#86868b,#98989f);--soft:light-dark(#ececf1,#2c2c2e);--line:light-dark(rgba(60,60,67,.16),rgba(84,84,88,.55));--acc:light-dark(#7357f6,#a48fff);--accsoft:light-dark(#ece8ff,#231d3a);--warn:light-dark(#d70015,#ff6961);--bar:light-dark(rgba(250,250,252,.8),rgba(36,36,38,.8));--shadow:light-dark(rgba(0,0,0,.06),rgba(0,0,0,0))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.app{max-width:640px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line)}
-header h1{font-size:17px;font-weight:700;letter-spacing:.02em;margin:0}
-header h1 span{color:var(--mute);font-weight:500;letter-spacing:0}
-header button{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:10px 0;min-height:44px;cursor:pointer}
-#sug{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line);scrollbar-width:none;align-items:center}
-#sug::-webkit-scrollbar{display:none}
-#sug[hidden]{display:none}
-#sug small{flex-basis:100%;color:var(--mute);font-size:13px;margin-bottom:-2px}
-#sug button{flex:none;font:inherit;font-size:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;text-align:left}
-#sug button:disabled{opacity:.45;cursor:default}
-#sug button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#step{color:var(--acc)}
-#log{flex:1;overflow-y:auto;padding:24px 20px 12px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
-.me{align-self:flex-end;max-width:85%;background:var(--soft);border-radius:20px 20px 6px 20px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.g{max-width:100%;overflow-wrap:anywhere}
-.g .say{font-size:clamp(22px,5.6vw,28px);line-height:1.22;font-weight:600;letter-spacing:-.01em;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{max-width:640px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) 20px 8px}
+header small{display:block;color:var(--mute);font-size:15px;font-weight:600}
+header h1{font-size:clamp(32px,8vw,36px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:2px 0 0}
+#new{flex:none;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--acc);border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:600;padding:0 16px 0 12px;min-height:44px;cursor:pointer;box-shadow:0 1px 3px var(--shadow)}
+#new svg{width:18px;height:18px}
+#log{flex:1;overflow-y:auto;padding:8px 16px 128px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.sec{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:12px 4px 0}
+.card{background:var(--card);border-radius:22px;padding:18px 20px 14px;overflow-wrap:anywhere;box-shadow:0 1px 3px var(--shadow)}
+.heard{display:flex;gap:8px;align-items:flex-start;color:var(--mute);font-size:15px;margin:0 0 10px;white-space:pre-wrap}
+.heard svg{flex:none;width:16px;height:16px;margin-top:3px}
+.say{font-size:clamp(22px,5.4vw,26px);line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
 .g p{margin:8px 0 0;color:var(--mute);font-size:16px}
 .g p.t{color:var(--ink);font-size:17px}
 .g p b{font-weight:600;color:var(--ink)}
-.g p.c{color:var(--warn)}
-.g p.c b{color:var(--warn)}
-.g .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1s infinite ease-in-out}
-@keyframes p{50%{opacity:.25}}
-.g.err p{color:var(--warn)}
-form{display:flex;align-items:flex-end;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-textarea{flex:1;font:inherit;font-size:17px;color:var(--ink);background:var(--soft);border:0;border-radius:22px;padding:11px 16px;resize:none;max-height:140px;min-height:46px;line-height:1.4;outline:none}
-textarea:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.g p.c,.g p.c b,.err .g p{color:var(--warn)}
+.foot{margin-top:14px;padding-top:10px;border-top:.5px solid var(--line);color:var(--mute);font-size:13px}
+.dots{display:inline-flex;gap:6px;padding:10px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes p{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.intro{background:var(--accsoft)}
+.lab{display:flex;align-items:center;gap:6px;color:var(--acc);font-size:15px;font-weight:600;margin:0 0 8px}
+.lab svg{width:16px;height:16px}
+.intro .say{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:15px;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;text-align:left}
+.chips button:disabled{opacity:.45;cursor:default}
+.intro.live{position:sticky;top:0;z-index:1;padding:12px 14px;box-shadow:0 6px 18px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.5))}
+.intro.live .say,.intro.live .fine{display:none}
+.intro.live .lab{margin:0 4px 8px}
+.intro.live .chips{margin-top:0}
+.fine{color:var(--mute);font-size:13px;margin:14px 0 0}
+form{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:6px;padding:6px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:29px;box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 .5px var(--line)}
+form:focus-within{box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 2px var(--acc)}
+textarea{flex:1;font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;padding:11px 6px 11px 12px;resize:none;max-height:140px;min-height:46px;line-height:1.4;outline:none}
+textarea::placeholder{color:var(--mute)}
 .ib{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
 .ib svg{width:22px;height:22px}
-#send{background:var(--acc);color:var(--accink)}
+#send{background:var(--acc);color:#fff}
 #send:disabled{opacity:.35;cursor:default}
 #mic[hidden]{display:none}
 #mic.on{background:var(--warn);color:#fff}
-.ib:focus-visible,header button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.fine{color:var(--mute);font-size:12px;text-align:center;margin:0;padding:0 16px 8px}
-@media (prefers-reduced-motion:reduce){.g .dot{animation:none}}
+.ib:focus-visible,#new:focus-visible,.chips button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.6}}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>IKIC <span>· <span id="step">booth guide</span></span></h1>
-    <button id="new" type="button">New visitor</button>
+    <div><small id="day">IKIC</small><h1>Booth guide</h1></div>
+    <button id="new" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New visitor</button>
   </header>
-  <div id="sug" aria-label="They might say"></div>
   <div id="log" aria-live="polite"></div>
   <form id="f" autocomplete="off">
     <button class="ib" id="mic" type="button" aria-label="Speak" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <textarea id="q" rows="1" placeholder="What did they say?" aria-label="What did the visitor say, or ask the guide"></textarea>
     <button class="ib" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   </form>
-  <p class="fine">Saves nothing. What you type goes to Claude for the reply. Don't type names.</p>
 </div>
+<template id="intro">
+  <article class="card intro">
+    <p class="lab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><span class="step">Live coaching</span></p>
+    <div class="say">Type or speak what the visitor just said. I'll give you the next line.</div>
+    <div class="chips" role="group" aria-label="They might say">
+      <button type="button">Just looking, thanks</button>
+      <button type="button">I haven't been sleeping well</button>
+      <button type="button">I need a gift for my mom</button>
+    </div>
+    <p class="fine">Saves nothing. What you type goes to Claude for the reply. Don't type names.</p>
+  </article>
+</template>
 
 <script type="application/json" id="kb">{"catalog": "## 1. Who we are, in the brand's own words\n\nEvery brand tells a story about itself. The honest way to repeat one is to say whose story it\nis. Share what follows as the brand's own statements, never as your personal guarantees.\n\n- **Ayurveda for everyday life.** The site describes more than 35 years of blending ancient\n  Ayurvedic wisdom with modern research, with the aim \"to make true wellness accessible to all\"\n  (Our Story).\n- **Seed to shelf.** The brand says it grows its herbs on its own farms in India and tests its\n  formulations in \"ISO and GMP-certified labs\" (Our Story). Many products are labeled\n  \"clinically tested,\" \"Non-GMO,\" \"Paraben-free\" and \"Cruelty-free.\"\n- **Profits that go somewhere.** \"Sri Sri Tattva donates 100% of its net profits to global\n  humanitarian projects,\" including, in the US, programs for students with anxiety and for\n  veterans with PTSD (Our Story).\n- **Free shipping on orders of $50 or more** (site banner).\n\n## 2. The need doors\n\nThere's something telling in the way the website organizes itself. It doesn't begin with herbs.\nIt begins with a sentence (\"I need the best herbal supplements for…\") and finishes it with the\nworries people actually carry: Immunity, Digestion and Detox, Stress Relief, Sleep Support,\nWomen's Wellness, Men's Vitality. That's the right instinct. People don't walk around wanting\nBacopa monnieri; they walk around wanting to think clearly by four in the afternoon.\n\nSo the catalog below is arranged as a set of doors, each one a common human concern. Most\nladders end in front of one of them. ★ marks a product the site lists as a best seller.\n\n| Door | The root you'll often hear | Start with (website price) | Also |\n|---|---|---|---|\n| **Stress and calm** | \"I can't switch off,\" \"work is a lot\" | ★ Ashwagandha, Calming Stress Relief ($19.99) | Brahmi for calm focus ($19.99), Shankapushpi, Mind & Sleep ($19.99) |\n| **Sleep** | \"I wake up at 3 a.m.,\" \"I don't want to rely on pills\" | ★ Deep-SLP Herbal Sleep Tablets ($24.99; the site says melatonin-free) | Ashwagandha, Shankapushpi |\n| **Digestion and gut** | \"I feel heavy or bloated,\" \"I want to eat better\" | ★ Triphala, Gut Health & Digestion ($19.99) | Haritaki ($18.99), Devavati Plus ($23.99), Liv On ($19.99), Digestion Kit ($51.97), ★ Pure Ghee for cooking ($17.99) |\n| **Immunity and seasons** | \"Everyone at home keeps getting sick,\" \"winter is hard\" | ★ NAOQ19 ($24.99), ★ Premium Chyawanprash, herbal jam ($26.99) | ★ Shakti Drops ($24.99), Tulsi Drops ($19.99), Amla ($19.99), Immunity Kit ($99.95) |\n| **Focus and memory** | \"I'm foggy,\" \"exam season\" | ★ Brahmi (Bacopa) ($19.99) | Memo Charge, almond oil capsules ($24.99) |\n| **Daily nutrition** | \"I don't eat well,\" \"I want one simple thing\" | She's Active / He's Active multivitamins ($23.99) | ★ Ojasvita herbal health drink: chocolate, malt or golden spiced latte ($12.99), Moringa capsules ($22.99) |\n| **Oral care** | \"I want a toothpaste I trust,\" \"my kids hate mint\" | ★ Sudanta Toothpaste ($4.99) | ★ Sudanta Charcoal, fluoride-free whitening ($6.99) |\n| **Hair** | \"My hair feels dry,\" \"I want something gentler\" | ★ Protein Shampoo ($8.49) | Henna Shikakai Shampoo ($7.99), ★ Hydrating Conditioner ($7.49), Brahmi Bhringraj Hair Oil ($13.99) |\n| **Skin and body** | \"My skin is dull,\" \"I want a simple routine\" | Rose Face Wash ($8.99), ★ Rose Facial Mist ($7.49) | ★ Turmeric Face Pack ($8.99), Neem Face Pack ($8.99), face scrubs, moisturizer, body creams ($11.99), ★ Sandalwood and other soaps ($3.99) |\n| **Gifting** | \"Something for my mother,\" \"a thank-you\" | Holiday bundles, about 20% off: Everyday Indulgence ($50.00), Comfort & Nourish ($60.77), From the Heart ($65.57), Winter Wellness ($67.97) | Daily Cleanse Kit #1 or #2 ($22.49 / $22.99), Gift Card (from $25) |\n| **\"I want it personal\"** | \"I don't know where to start,\" \"what's my dosha?\" | **Online Ayurveda consultation:** 30 minutes with a Vaidya, $130 | Vata Balance Kit ($53.97), Pitta Balancing Kit ($53.97), Kapha Balancing Kit ($52.97) |\n\n**Small first steps.** Not everyone is ready for a commitment, and they shouldn't be asked to\nmake one. For the curious and the cautious, a modest beginning is often the most respectful\noffer: a soap ($3.99), Sudanta ($4.99), a facial mist ($7.49), an Ojasvita drink ($12.99).\n\n## 3. Where to slow down\n\nSome products carry names that point at the most serious parts of a person's health: the heart,\nthe kidneys, hormones, fertility. Those are not booth conversations. They belong to the visitor\nand their doctor. Don't lead with these products. If a visitor asks about one, ask the\nstep-aside question from SKILL.md §7 **before** you say anything about the product: *\"Are you\ntaking any medicines, or are you pregnant or nursing?\"*\n\n| Product | Why we slow down |\n|---|---|\n| Arjuna; CardiStrong Garlic & Coconut Oil Capsules | Named for heart support |\n| Organic Punarnava, Kidney & Skin Support | Named for kidney support |\n| Kanchanara, Healthy Hormone; Shatavari, Reproductive Support; Evening Primrose Oil; Great After 40 Fenugreek | Hormones and reproduction |\n| Kali Musli, Vitality & Vigor | Men's vitality |\n| Any supplement for a **child**, or for someone **pregnant or nursing** | Always a doctor's call |\n\nThe Ayurveda consultation deserves the same humility. It can add to the care a person gets from\ntheir own doctor. It should never be presented as a replacement for it.\n\n## 4. The grammar of honesty\n\nLanguage does moral work. The brand's own supplement pages speak in a modest grammar, the\ngrammar of **\"supports.\"** Many of them also carry the statement *\"These statements have not\nbeen evaluated by the Food and Drug Administration.\"* Stay inside that grammar. Inflated words\nfeel generous in the moment and corrosive over time.\n\n| Say | Don't say |\n|---|---|\n| \"supports restful sleep,\" \"supports healthy digestion\" | \"cures insomnia,\" \"fixes your gut\" |\n| \"traditionally used in Ayurveda for…\" | \"proven to…,\" \"clinically proven\" |\n| \"the brand says it's tested in ISO and GMP-certified labs\" | \"it's 100% safe,\" \"no side effects\" |\n| \"herbal,\" \"Ayurvedic,\" \"made with organic herbs\" (where the label says so) | \"chemical-free\" (everything is made of chemicals) |\n| \"a gentle place to start\" | \"it'll boost your immune system\" (even though a product name says \"booster,\" don't make it a promise) |\n\nA few product names on the site reach further than a careful person should, such as \"Immunity\nBooster\" or \"Reproductive Support.\" You may say the name. Don't add a promise to it.", "facts": "- Henna Shikakai Shampoo ($7.99): It has henna and shikakai. The brand says henna helps reduce the appearance of greying, and it helps relieve the look of dryness and flaking. Use: Wet hair, massage, rinse. 2 to 3 times a week. Good fit: Early grey, flaky scalp, tradition. Careful: It's a shampoo, not a dye.\n- Protein Shampoo ($8.49): It's made with plant proteins from chickpea, green gram and fenugreek, per the brand. A gentle everyday shampoo. Use: Like any shampoo. Good fit: Dry hair, one shampoo for the family. Careful: Chickpea and green gram are legumes: allergies.\n- Hydrating Conditioner ($7.49): Coconut oil, aloe vera and bhringraj, per the brand. Made to restore moisture and reduce dryness. Use: After shampoo. Good fit: Dryness, tangles.\n- Rose Face Wash ($8.99): A gentle wash with rose, aloe vera and neem, per the brand. Use: Daily. Good fit: A simple routine.\n- Rose Facial Mist ($7.49): A light rose mist to refresh and hydrate. Use: Any time. Good fit: Small first step, gifts.\n- Turmeric Face Pack ($8.99): The brand says it's designed to purify pores and fight dullness. Use: Weekly. Good fit: Dull skin.\n- Sandalwood Soap ($3.99): A herbal soap with sandalwood. An easy first try. Use: Daily. Good fit: Small first step.\n- Sudanta Toothpaste ($4.99): An Ayurvedic herbal toothpaste. Fluoride-free and SLS-free, per the brand. Use: Like any toothpaste. Good fit: A label they trust. Careful: Children: ask their dentist about fluoride.\n- Sudanta Charcoal ($6.99): Fluoride-free whitening toothpaste with activated charcoal. SLS-free and paraben-free, per the brand. Use: Like any toothpaste. Good fit: Wants fluoride-free, whitening. Careful: Children: ask their dentist about fluoride.\n- Holiday gift bundles ($50 to $67.97): Four ready-made sets, about 20% off on the website: Everyday Indulgence, Comfort & Nourish, From the Heart, Winter Wellness. Use: Pick by who it's for. Good fit: Someone who cares for everyone else.\n- Daily Cleanse Kit ($22.49): Shampoo, face care, Sudanta and soap in one set. Use: Head-to-toe daily care. Good fit: A practical gift.\n- Gift card (From $25): They choose for themselves. Use: Online. Good fit: Not sure what they'd like.\n- Deep-SLP ($24.99): The brand describes it as melatonin-free and non-habit-forming. Calming herbs like ashwagandha, meant to help you wind down rather than knock you out. Use: 1 to 2 tablets, 30 to 60 minutes before bed. Made for nightly use. Good fit: Waking at night, groggy on melatonin. Careful: Never promise it works, or no side effects.\n- Ashwagandha ($19.99): The brand says it helps the body adapt to stress and supports relaxation and restful sleep. Use: As on the label. Good fit: Wired all day, then crash.\n- Brahmi ($19.99): Traditionally used in Ayurveda to support memory, focus and calm. Use: As on the label. Good fit: Foggy, exams, calm focus.\n- Triphala ($19.99): Three fruits, traditionally used to support healthy digestion. Use: As on the label. Good fit: Heavy after meals, family tradition. Careful: Pain, blood or sudden changes: doctor first.\n- Pure Ghee ($17.99): For everyday cooking. No seed oils, per the brand. Use: In the kitchen. Good fit: Cooking with care.\n- Premium Chyawanprash ($26.99): An herbal jam of 40+ ingredients with fresh amla and honey, traditionally used to support immunity. No refined sugar, per the brand. Use: 1 to 2 teaspoons a day, alone or in warm milk. Good fit: Grandma's winter tradition, no pills. Careful: Never for babies under 12 months (honey). Children, pregnancy, diabetes: doctor first.\n- NAOQ19 ($24.99): A blend of 19 Ayurvedic herbs, designed to support the immune system, per the brand. Use: As on the label. Good fit: Seasonal support. Careful: Say the name, don't promise a boost.\n- Winter Wellness bundle ($67.97): Chyawanprash, Tulsi Drops, NAOQ19 and a golden spiced latte, about 20% off on the website. Use: A winter routine, or a gift. Good fit: The whole family, the season.\n- She's / He's Active ($23.99): Daily multivitamins, one for women and one for men. Use: As on the label. Good fit: Wants one simple thing.\n- Ojasvita drink ($12.99): An herbal health drink: chocolate, malt or golden spiced latte. Use: In milk. Good fit: Small first step.\n- Ayurveda consultation ($130): 30 minutes online with a Vaidya. It covers sleep, stress, digestion and daily routine. Use: Book on the website. Good fit: Nothing generic has worked. Careful: Alongside their doctor, never instead.\n- Dosha kits (About $53): Vata, Pitta and Kapha balance kits, three herbs each. Use: Only if they already know their dosha. Good fit: Knows their dosha. Careful: Never guess someone's dosha at the booth."}</script>
 <script>
@@ -116,7 +134,7 @@ getSample();
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-// Render a guide reply: quoted first line large; Tip/Careful lines styled. Text only, never markup.
+// The reply's last two lines ("Step:" and "Next:") drive the card on top; they never show in the reply.
 const META = /^(step|next)\s*:/i;
 function meta(text) {
   const out = {};
@@ -126,9 +144,11 @@ function meta(text) {
   }
   return out;
 }
+
+// Render a guide reply: quoted first line large; Tip/Careful lines styled. Text only, never markup.
 function paint(box, text, streaming) {
   box.replaceChildren();
-  let lines = text.replace(/\*\*/g, "").split(/\n+/).map(s => s.trim()).filter(Boolean).filter(l => !META.test(l));
+  const lines = text.replace(/\*\*/g, "").split(/\n+/).map(s => s.trim()).filter(Boolean).filter(l => !META.test(l));
   // While streaming, hide a half-written "Step:" or "Next:" line.
   if (streaming && lines.length) { const last = lines[lines.length - 1].toLowerCase(); if ("step:".startsWith(last) || "next:".startsWith(last)) lines.pop(); }
   lines.forEach((ln, i) => {
@@ -145,34 +165,44 @@ function paint(box, text, streaming) {
   });
 }
 
-const STARTERS = ["Just looking, thanks", "I'm looking for shampoo", "Anything for sleep?", "A gift for my mom"];
-function setStep(t) { $("step").textContent = t ? t.slice(0, 24) : "booth guide"; }
-function chips(list) {
-  const box = $("sug"); box.replaceChildren();
-  box.hidden = !list.length;
-  if (!list.length) return;
-  box.append(el("small", null, "They might say"));
-  for (const t of list) { const b = el("button", null, t.slice(0, 60)); b.type = "button"; b.disabled = !!busy; b.addEventListener("click", () => { if (!busy) ask(t); }); box.append(b); }
+// Refresh the card on top: the step in its label, and the visitor's likely next lines as chips.
+function live(text) {
+  const card = $("log").querySelector(".intro");
+  if (!card) return;
+  const m = meta(text);
+  const list = m.next ? m.next.split("|").map(x => x.trim().replace(/^["“]|["”]$/g, "")).filter(Boolean).slice(0, 4) : [];
+  if (!list.length && !m.step) return;
+  card.classList.add("live");
+  card.querySelector(".step").textContent = (m.step ? m.step.slice(0, 24) + " · " : "") + "They might say";
+  if (list.length) card.querySelector(".chips").replaceChildren(...list.map(t => { const b = el("button", null, t.slice(0, 60)); b.type = "button"; return b; }));
 }
-function lockChips(on) { for (const b of $("sug").querySelectorAll("button")) b.disabled = on; }
+function lockChips(on) { for (const b of $("log").querySelectorAll(".chips button")) b.disabled = on; }
+
 function guide(text, cls) { const b = el("div", "g" + (cls ? " " + cls : "")); paint(b, text); $("log").append(b); scroll(); return b; }
 function scroll() { const l = $("log"); l.scrollTop = l.scrollHeight; }
+
+let visitor = 0;
+const BUBBLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+$("day").textContent = "IKIC · " + new Date().toLocaleDateString(undefined, {weekday: "long", month: "long", day: "numeric"});
 
 function start() {
   if (busy) busy.abort();
   busy = null; turns = [];
-  $("log").replaceChildren();
-  const h = el("div", "g"); h.append(el("p", "t", "Live coaching. Type or speak what the visitor just said, or ask me anything. I'll give you the next line.")); $("log").append(h);
+  visitor++;
+  $("log").replaceChildren(el("h2", "sec", "Visitor " + visitor), $("intro").content.cloneNode(true));
   $("q").value = ""; size(); $("send").disabled = true;
-  setStep(""); chips(STARTERS);
 }
 
 async function ask(text) {
-  const me = el("div", "me"); me.textContent = text; $("log").append(me);
+  const card = el("article", "card");
+  const heard = el("p", "heard"); heard.innerHTML = BUBBLE; heard.append(el("span", null, text));
+  const box = el("div", "g"); const dots = el("span", "dots"); dots.innerHTML = "<i></i><i></i><i></i>"; box.append(dots);
+  const foot = el("div", "foot", new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}));
+  card.append(heard, box, foot); $("log").append(card);
   turns.push({role: "user", content: text});
-  const box = el("div", "g"); box.append(el("span", "dot")); $("log").append(box); scroll();
+  scroll();
   const sample = await getSample();
-  if (!sample) { box.className = "g err"; paint(box, "The chat needs Claude. Open this page in the Claude app or at claude.ai."); turns.pop(); return; }
+  if (!sample) { card.classList.add("err"); paint(box, "The chat needs Claude. Open this page in the Claude app or at claude.ai."); turns.pop(); return; }
   const ac = new AbortController(); busy = ac;
   $("send").disabled = true; lockChips(true);
   const msgs = turns.map((t, i) => i === 0 ? {role: "user", content: SYS + "\n\nThe visitor has just walked up. The rep's first message:\n" + t.content} : t);
@@ -181,13 +211,11 @@ async function ask(text) {
     if (busy !== ac) return;
     paint(box, r.text || "…");
     turns.push({role: "assistant", content: r.text || ""});
-    const m = meta(r.text || "");
-    setStep(m.step);
-    chips(m.next ? m.next.split("|").map(x => x.trim().replace(/^["“]|["”]$/g, "")).filter(Boolean).slice(0, 4) : []);
+    live(r.text || "");
   } catch (e) {
     if (busy !== ac) return;
     turns.pop();
-    box.className = "g err";
+    card.classList.add("err");
     paint(box, e && e.code === "rate_limited" ? "Busy for a moment. Try again shortly." : e && e.code === "not_granted" ? "The chat needs your permission to ask Claude." : "Couldn't get a reply. Try again.");
   } finally {
     if (busy === ac) { busy = null; lockChips(false); }
@@ -207,6 +235,12 @@ $("f").addEventListener("submit", e => {
   ask(t);
 });
 $("new").addEventListener("click", start);
+$("log").addEventListener("click", e => {
+  const b = e.target.closest(".chips button");
+  if (!b || busy) return;
+  $("q").value = b.textContent; size();
+  $("f").requestSubmit();
+});
 
 // Speak instead of type, where the viewer supports it.
 let dict = null, listening = false;
