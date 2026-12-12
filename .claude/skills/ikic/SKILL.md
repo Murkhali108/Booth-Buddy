@@ -37,6 +37,9 @@ Companion files:
 - [training/chyawanprash-playbook.md](training/chyawanprash-playbook.md): the roots
   Chyawanprash honestly fits, an example ladder, claims to avoid, and the website's own cautions
   (no honey for babies under 12 months). Use it whenever Chyawanprash comes up.
+- [training/phone-habit-sleep-roots.md](training/phone-habit-sleep-roots.md): how to find the
+  root when a visitor can't sleep, keeps checking their phone and can't break the habit. Use it
+  whenever phones, scrolling or screens come up.
 
 ---
 
