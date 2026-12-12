@@ -16,6 +16,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 header h1{font-size:17px;font-weight:700;letter-spacing:.02em;margin:0}
 header h1 span{color:var(--mute);font-weight:500;letter-spacing:0}
 header button{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:10px 0;min-height:44px;cursor:pointer}
+#sug{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line);scrollbar-width:none;align-items:center}
+#sug::-webkit-scrollbar{display:none}
+#sug[hidden]{display:none}
+#sug small{flex-basis:100%;color:var(--mute);font-size:13px;margin-bottom:-2px}
+#sug button{flex:none;font:inherit;font-size:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;text-align:left}
+#sug button:disabled{opacity:.45;cursor:default}
+#sug button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#step{color:var(--acc)}
 #log{flex:1;overflow-y:auto;padding:24px 20px 12px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
 .me{align-self:flex-end;max-width:85%;background:var(--soft);border-radius:20px 20px 6px 20px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .g{max-width:100%;overflow-wrap:anywhere}
@@ -45,9 +53,10 @@ textarea:focus-visible{box-shadow:0 0 0 2px var(--acc)}
 <body>
 <div class="app">
   <header>
-    <h1>IKIC <span>· booth guide</span></h1>
+    <h1>IKIC <span>· <span id="step">booth guide</span></span></h1>
     <button id="new" type="button">New visitor</button>
   </header>
+  <div id="sug" aria-label="They might say"></div>
   <div id="log" aria-live="polite"></div>
   <form id="f" autocomplete="off">
     <button class="ib" id="mic" type="button" aria-label="Speak" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -91,6 +100,9 @@ OUTPUT FORMAT (strict, plain text, no markdown, no bullets, no headings)
 - Line 1: the exact words for the rep to say next, inside double quotes. Warm, plain American English, ideally under 25 words. One question at most.
 - Then, only if useful, ONE short line for the rep, starting with "Tip: " or "Careful: " (Careful only for safety or honesty). Under 20 words.
 - If the rep asked you a direct question instead (a product fact, how to handle something), answer it in one to three short plain lines, then, if useful, a final quoted line to say.
+- ALWAYS end with exactly these two lines, last:
+Step: <where the conversation is now, one of: Welcome, Their want, Why 1, Why 2, Why 3, Why 4, Why 5, Say it back, Medicine check, Step aside, Match, Close, Quick buy>
+Next: <three short things the visitor is most likely to say next, in the visitor's own voice, each under 7 words, separated by " | ". Make them specific to this conversation and different from each other, e.g. one positive, one hesitant, one off on a tangent. In Close, include a polite "not today".>
 
 CATALOG AND PRODUCT FACTS
 `;
@@ -105,9 +117,20 @@ getSample();
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
 // Render a guide reply: quoted first line large; Tip/Careful lines styled. Text only, never markup.
-function paint(box, text) {
+const META = /^(step|next)\s*:/i;
+function meta(text) {
+  const out = {};
+  for (const ln of text.split(/\n+/)) {
+    const m = ln.trim().match(/^(Step|Next)\s*:\s*(.*)$/i);
+    if (m) out[m[1].toLowerCase()] = m[2].trim();
+  }
+  return out;
+}
+function paint(box, text, streaming) {
   box.replaceChildren();
-  const lines = text.replace(/\*\*/g, "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  let lines = text.replace(/\*\*/g, "").split(/\n+/).map(s => s.trim()).filter(Boolean).filter(l => !META.test(l));
+  // While streaming, hide a half-written "Step:" or "Next:" line.
+  if (streaming && lines.length) { const last = lines[lines.length - 1].toLowerCase(); if ("step:".startsWith(last) || "next:".startsWith(last)) lines.pop(); }
   lines.forEach((ln, i) => {
     const m = ln.match(/^(Tip|Careful|Say):\s*(.*)$/i);
     if (m && m[1].toLowerCase() !== "say") {
@@ -122,6 +145,16 @@ function paint(box, text) {
   });
 }
 
+const STARTERS = ["Just looking, thanks", "I'm looking for shampoo", "Anything for sleep?", "A gift for my mom"];
+function setStep(t) { $("step").textContent = t ? t.slice(0, 24) : "booth guide"; }
+function chips(list) {
+  const box = $("sug"); box.replaceChildren();
+  box.hidden = !list.length;
+  if (!list.length) return;
+  box.append(el("small", null, "They might say"));
+  for (const t of list) { const b = el("button", null, t.slice(0, 60)); b.type = "button"; b.disabled = !!busy; b.addEventListener("click", () => { if (!busy) ask(t); }); box.append(b); }
+}
+function lockChips(on) { for (const b of $("sug").querySelectorAll("button")) b.disabled = on; }
 function guide(text, cls) { const b = el("div", "g" + (cls ? " " + cls : "")); paint(b, text); $("log").append(b); scroll(); return b; }
 function scroll() { const l = $("log"); l.scrollTop = l.scrollHeight; }
 
@@ -131,6 +164,7 @@ function start() {
   $("log").replaceChildren();
   const h = el("div", "g"); h.append(el("p", "t", "Live coaching. Type or speak what the visitor just said, or ask me anything. I'll give you the next line.")); $("log").append(h);
   $("q").value = ""; size(); $("send").disabled = true;
+  setStep(""); chips(STARTERS);
 }
 
 async function ask(text) {
@@ -140,20 +174,23 @@ async function ask(text) {
   const sample = await getSample();
   if (!sample) { box.className = "g err"; paint(box, "The chat needs Claude. Open this page in the Claude app or at claude.ai."); turns.pop(); return; }
   const ac = new AbortController(); busy = ac;
-  $("send").disabled = true;
+  $("send").disabled = true; lockChips(true);
   const msgs = turns.map((t, i) => i === 0 ? {role: "user", content: SYS + "\n\nThe visitor has just walked up. The rep's first message:\n" + t.content} : t);
   try {
-    const r = await sample(msgs, {signal: ac.signal, cache: false, onText: ({text}) => { if (busy === ac && text && text !== "Thinking...") { paint(box, text); scroll(); } }});
+    const r = await sample(msgs, {signal: ac.signal, cache: false, onText: ({text}) => { if (busy === ac && text && text !== "Thinking...") { paint(box, text, true); scroll(); } }});
     if (busy !== ac) return;
     paint(box, r.text || "…");
     turns.push({role: "assistant", content: r.text || ""});
+    const m = meta(r.text || "");
+    setStep(m.step);
+    chips(m.next ? m.next.split("|").map(x => x.trim().replace(/^["“]|["”]$/g, "")).filter(Boolean).slice(0, 4) : []);
   } catch (e) {
     if (busy !== ac) return;
     turns.pop();
     box.className = "g err";
     paint(box, e && e.code === "rate_limited" ? "Busy for a moment. Try again shortly." : e && e.code === "not_granted" ? "The chat needs your permission to ask Claude." : "Couldn't get a reply. Try again.");
   } finally {
-    if (busy === ac) busy = null;
+    if (busy === ac) { busy = null; lockChips(false); }
     $("send").disabled = !$("q").value.trim();
     scroll();
   }
