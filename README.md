@@ -43,6 +43,14 @@ hi, listen, ask "why" kindly, say it back, bring a grown-up), so the child liste
 every product, health and money question to their grown-up partner. It includes role-play cards,
 a star check, a ready check for the grown-up to sign, and a pocket card to cut out.
 
+## Booth price list
+
+[`docs/SST-Booth-Price-List.pdf`](docs/SST-Booth-Price-List.pdf) is a two-page, letter-size price
+list by category, with website prices from **2026-12-15**. The front has personal care, kitchen and
+gifts. The back has the herbs and supplements, with the medicine question at the top and the
+heart, kidney and hormone products in a separate "Ask your doctor first" box. The holiday gift-card
+bonus line expires on Dec 31, 2026; reprint after that.
+
 ## Keeping faith with the facts
 
 The catalog was read from srisritattvausa.com on **2026-12-12**. Prices move and seasonal
